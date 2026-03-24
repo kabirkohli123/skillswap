@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { getProfile, updateProfile, logout, User } from '@/lib/api';
 import BottomNav from '@/components/BottomNav';
@@ -47,7 +47,7 @@ const dummyPosts: UserPost[] = [
   },
 ];
 
-export default function ProfilePage() {
+function ProfileContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isOnboarding = searchParams.get('onboarding') === 'true';
@@ -490,5 +490,13 @@ export default function ProfilePage() {
 
       {isProfileComplete && !isOnboarding && <BottomNav />}
     </div>
+  );
+}
+
+export default function ProfilePage() {
+  return (
+    <Suspense fallback={<div className="animate-pulse bg-gray-200 h-10 w-full rounded-xl"></div>}>
+      <ProfileContent />
+    </Suspense>
   );
 }
